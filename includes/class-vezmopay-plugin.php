@@ -78,6 +78,11 @@ final class Plugin {
 	const CRON_HOOK = 'vezmopay_reconcile_pending';
 
 	/**
+	 * Orders the reconciliation cron reads per run.
+	 */
+	const RECONCILE_BATCH = 25;
+
+	/**
 	 * How long the settings screen's account panel is cached (per environment).
 	 */
 	const ACCOUNT_PANEL_TTL = 5 * MINUTE_IN_SECONDS;
@@ -1071,30 +1076,46 @@ final class Plugin {
 		// VezmoPay orders per five minutes never reached an older paid-but-
 		// unreconciled one — and in hosted mode this cron is the only automatic
 		// path when a webhook is lost.
+		//
+		// Two reads, never one: ordering by the stamp (meta_key) also REQUIRES the
+		// stamp, and only this loop sets it, so one read ordered by it never picked
+		// an order that had not been checked yet — every new one — and the cron
+		// settled nothing at all (a paid hosted order stayed pending for good,
+		// WooCommerce 11 with HPOS). Never-checked orders first, oldest first; the
+		// rest of the batch is the least recently checked.
+		$base   = array(
+			'status'         => array( 'pending', 'on-hold' ),
+			'payment_method' => self::GATEWAY_ID,
+			'date_created'   => '>' . ( time() - 7 * DAY_IN_SECONDS ),
+		);
 		$orders = wc_get_orders(
-			array(
-				'limit'          => 25,
-				'status'         => array( 'pending', 'on-hold' ),
-				'payment_method' => self::GATEWAY_ID,
-				'date_created'   => '>' . ( time() - 7 * DAY_IN_SECONDS ),
-				'meta_key'       => '_vezmopay_last_reconciled', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- ordering by this meta IS the fix; the alternative is starving older orders.
-				'orderby'        => array(
-					'meta_value_num' => 'ASC',
-					'ID'             => 'ASC',
-				),
-				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- see above.
-					'relation' => 'OR',
+			$base + array(
+				'limit'      => self::RECONCILE_BATCH,
+				'orderby'    => 'ID',
+				'order'      => 'ASC',
+				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- the never-checked orders, see above.
 					array(
 						'key'     => '_vezmopay_last_reconciled',
 						'compare' => 'NOT EXISTS',
 					),
-					array(
-						'key'     => '_vezmopay_last_reconciled',
-						'compare' => 'EXISTS',
-					),
 				),
 			)
 		);
+		if ( count( $orders ) < self::RECONCILE_BATCH ) {
+			$orders = array_merge(
+				$orders,
+				wc_get_orders(
+					$base + array(
+						'limit'    => self::RECONCILE_BATCH - count( $orders ),
+						'meta_key' => '_vezmopay_last_reconciled', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- ordering by this meta IS the fix; the alternative is starving older orders.
+						'orderby'  => array(
+							'meta_value_num' => 'ASC',
+							'ID'             => 'ASC',
+						),
+					)
+				)
+			);
+		}
 
 		// Housekeeping first, and bounded: an event claim is KEPT for its TTL — that
 		// is what makes a replayed delivery a duplicate — so nothing removed it at
@@ -1108,6 +1129,13 @@ final class Plugin {
 		}
 
 		foreach ( $orders as $order ) {
+			// Stamp FIRST, every order the batch took: one whose reconcile throws,
+			// one with nothing to check (no payment ref) and one given up on must
+			// all go to the back of the queue, or they hold the never-checked
+			// slots on every run and block everything behind them.
+			$order->update_meta_data( '_vezmopay_last_reconciled', time() );
+			$order->save_meta_data();
+
 			$has_ref = '' !== (string) $order->get_meta( '_vezmopay_payment_id' ) || '' !== (string) $order->get_meta( '_vezmopay_paylink_code' );
 			if ( ! $has_ref ) {
 				continue;
@@ -1115,11 +1143,6 @@ final class Plugin {
 			if ( $this->give_up_on_order( $gateway, $order ) ) {
 				continue;
 			}
-
-			// Stamp BEFORE the call: an order whose reconcile throws must still go
-			// to the back of the queue, or it blocks everything behind it.
-			$order->update_meta_data( '_vezmopay_last_reconciled', time() );
-			$order->save_meta_data();
 
 			$result = $gateway->reconcile_order_with_api( $order );
 			if ( is_wp_error( $result ) ) {

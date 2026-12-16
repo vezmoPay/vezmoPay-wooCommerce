@@ -195,7 +195,7 @@ Reach it as described in section 0.
 - [ ] **T-14.1** **[S]** Confirm endpoint: success event → order completed once, with one email and one stock reduction.
 - [ ] **T-14.2** **[S]** Status poll settles an order when no postMessage ever arrives (store origin not in VezmoPay's trusted origins) — element and iframe.
 - [ ] **T-14.3** **[S]** Concurrency: webhook + poll + cron + thank-you page hitting one order at once → exactly one completion (`LOCKED` in the log for the losers, no duplicate notes/emails/stock).
-- [ ] **T-14.4** Cron (`vezmopay_reconcile_pending`, 5 min) settles an order whose browser was closed, oldest-unchecked first.
+- [ ] **T-14.4** **[S]** Cron (`vezmopay_reconcile_pending`, 5 min) settles an order whose browser was closed, oldest-unchecked first, including one it has never checked (`node regress.mjs cron-pickup`; 0.3.14 never picked those).
 - [ ] **T-14.5** **[S]** Amount/currency mismatch → order goes **On hold** with the mismatch note and is never completed. Test all four: wrong amount, wrong currency, missing amount, missing currency.
 - [ ] **T-14.6** **[S]** A response the store cannot read (no amount) is treated as a mismatch, not a pass.
 - [ ] **T-14.7** **[S]** **Abandoned claim.** Write a reconcile lock for an order and leave it (simulating a pass killed by a PHP error or a cut-short request) → checks are refused for two minutes, then exactly one later pass breaks the stale claim, logs it, and completes the order. Before this the order could never be settled by any route again.
