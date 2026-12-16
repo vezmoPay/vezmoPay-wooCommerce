@@ -2,40 +2,40 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: VezmoPay for WooCommerce 0.3.14\n"
-"Report-Msgid-Bugs-To: https://github.com/vezmoPay/vezmoPay-wooCommerce/issues\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-05T10:58:03+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-16T07:37:41+00:00\n"
+"Project-Id-Version: VezmoPay for WooCommerce 0.3.15\n"
+"Report-Msgid-Bugs-To: https://github.com/vezmoPay/vezmoPay-wooCommerce/issues\n"
 "X-Domain: vezmopay-woocommerce\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: vezmopay-woocommerce.php
+#: vezmopay-woocommerce.php:3
 msgid "VezmoPay for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: vezmopay-woocommerce.php
+#: vezmopay-woocommerce.php:4
 msgid "https://github.com/vezmoPay/vezmoPay-wooCommerce"
 msgstr ""
 
 #. Description of the plugin
-#: vezmopay-woocommerce.php
+#: vezmopay-woocommerce.php:5
 msgid "Accept payments through VezmoPay — hosted checkout, inline payment element, or secure iframe. Cards, US bank (ACH) and more, with 3-D Secure handled by VezmoPay."
 msgstr ""
 
 #. Author of the plugin
-#: vezmopay-woocommerce.php
+#: vezmopay-woocommerce.php:10
 msgid "Vezmo Technology, Inc."
 msgstr ""
 
 #. Author URI of the plugin
-#: vezmopay-woocommerce.php
+#: vezmopay-woocommerce.php:11
 msgid "https://vezmo.com"
 msgstr ""
 
@@ -81,7 +81,7 @@ msgstr ""
 
 #: includes/class-vezmopay-checkout-session.php:235
 #: includes/class-vezmopay-gateway.php:1830
-#: includes/class-vezmopay-plugin.php:578
+#: includes/class-vezmopay-plugin.php:583
 msgid "VezmoPay returned an incomplete payment session."
 msgstr ""
 
@@ -91,7 +91,7 @@ msgstr ""
 
 #: includes/class-vezmopay-connect.php:71
 #: includes/class-vezmopay-connect.php:250
-#: includes/class-vezmopay-plugin.php:840
+#: includes/class-vezmopay-plugin.php:845
 msgid "You are not allowed to do that."
 msgstr ""
 
@@ -130,7 +130,7 @@ msgid "Your store was added to your VezmoPay trusted origins, so the embedded pa
 msgstr ""
 
 #: includes/class-vezmopay-connect.php:207
-msgid "Note: connecting deactivates any previous API key for your VezmoPay account."
+msgid "Note: connecting again switches off this store's previous key."
 msgstr ""
 
 #: includes/class-vezmopay-connect.php:211
@@ -393,19 +393,19 @@ msgstr ""
 #. translators: %s: order total, e.g. $300.00
 #. translators: %s: order total, e.g. $500.00
 #: includes/class-vezmopay-gateway.php:1959
-#: includes/class-vezmopay-plugin.php:318
+#: includes/class-vezmopay-plugin.php:323
 #, php-format
 msgid "Pay %s"
 msgstr ""
 
 #: includes/class-vezmopay-gateway.php:1966
 #: includes/class-vezmopay-gateway.php:2093
-#: includes/class-vezmopay-plugin.php:326
+#: includes/class-vezmopay-plugin.php:331
 msgid "VezmoPay secure payment"
 msgstr ""
 
 #: includes/class-vezmopay-gateway.php:1967
-#: includes/class-vezmopay-plugin.php:319
+#: includes/class-vezmopay-plugin.php:324
 msgid "Processing your payment…"
 msgstr ""
 
@@ -430,17 +430,17 @@ msgid "We received your payment, but this order needs a quick manual review befo
 msgstr ""
 
 #: includes/class-vezmopay-gateway.php:1973
-#: includes/class-vezmopay-plugin.php:323
+#: includes/class-vezmopay-plugin.php:328
 msgid "The payment was cancelled. You can try again."
 msgstr ""
 
 #: includes/class-vezmopay-gateway.php:1978
-#: includes/class-vezmopay-plugin.php:333
+#: includes/class-vezmopay-plugin.php:338
 msgid "You can correct your card details and try again."
 msgstr ""
 
 #: includes/class-vezmopay-gateway.php:1979
-#: includes/class-vezmopay-plugin.php:325
+#: includes/class-vezmopay-plugin.php:330
 msgid "Completing an extra verification step with your bank…"
 msgstr ""
 
@@ -588,7 +588,7 @@ msgid "none recorded"
 msgstr ""
 
 #: includes/class-vezmopay-gateway.php:2757
-msgid "VezmoPay does not currently provide a refund API. Please issue the refund from your VezmoPay dashboard; the order will be marked refunded when the plugin next verifies the payment."
+msgid "Refund this order from your VezmoPay dashboard, then use Order actions › Check VezmoPay payment status."
 msgstr ""
 
 #. translators: 1: site name, 2: order number
@@ -617,274 +617,274 @@ msgstr ""
 msgid "We could not start your VezmoPay payment. Please try again or choose a different payment method."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:320
+#: includes/class-vezmopay-plugin.php:325
 msgid "Payment failed. Please check your card details and try again."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:321
+#: includes/class-vezmopay-plugin.php:326
 msgid "Secure payment fields could not be loaded. Please reload the page or choose another payment method."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:322
+#: includes/class-vezmopay-plugin.php:327
 msgid "Please complete your card details before placing the order."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:324
+#: includes/class-vezmopay-plugin.php:329
 msgid "The payment session expired. Please reload the page and try again."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:327
+#: includes/class-vezmopay-plugin.php:332
 msgid "The payment form did not finish loading, so your card was not charged. Reload the page and try again, or use the VezmoPay page link below."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:328
+#: includes/class-vezmopay-plugin.php:333
 msgid "This is taking longer than usual. Your card has not been charged twice — you can finish the payment on the VezmoPay page below."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:329
+#: includes/class-vezmopay-plugin.php:334
 msgid "Continue on the VezmoPay page →"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:337
+#: includes/class-vezmopay-plugin.php:342
 msgid "Please re-enter your card details below and try again."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:342
+#: includes/class-vezmopay-plugin.php:347
 msgid "VezmoPay did not report a result for that payment. Please check your card details and try again — if the payment did go through, your order will be updated automatically."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:350
+#: includes/class-vezmopay-plugin.php:355
 msgid "That payment went through, but your order has not been placed yet. Please do not pay again — contact the store to complete your order."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:354
+#: includes/class-vezmopay-plugin.php:359
 msgid "Payment approved — placing your order…"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:355
+#: includes/class-vezmopay-plugin.php:360
 msgid "Your order could not be placed, so nothing was charged. Please check the highlighted fields and try again."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:356
+#: includes/class-vezmopay-plugin.php:361
 msgid "Your order took too long to place, so nothing was charged. Please try again."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:357
+#: includes/class-vezmopay-plugin.php:362
 msgid "A payment is already in progress. Please wait for it to finish."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:395
+#: includes/class-vezmopay-plugin.php:400
 msgid "VezmoPay: webhook deliveries are being rejected."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:396
+#: includes/class-vezmopay-plugin.php:401
 msgid "No webhook secret is saved, so nothing arriving at the webhook endpoint can be authenticated and none of it is processed. Orders still complete — the plugin checks VezmoPay every five minutes — but they complete more slowly."
 msgstr ""
 
 #. translators: 1: number of refused deliveries, 2: how long ago the last one was, e.g. "5 mins"
-#: includes/class-vezmopay-plugin.php:401
+#: includes/class-vezmopay-plugin.php:406
 #, php-format
 msgid "VezmoPay: %1$d webhook delivery has been refused (the last one %2$s ago)."
 msgid_plural "VezmoPay: %1$d webhook deliveries have been refused (the last one %2$s ago)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-vezmopay-plugin.php:418
+#: includes/class-vezmopay-plugin.php:423
 msgid "Some of these arrived unsigned and others were signed with a secret this store does not have, which usually means more than one webhook endpoint is registered for this store. Remove the ones you are not using, then make sure the secret saved here belongs to the one you keep."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:421
+#: includes/class-vezmopay-plugin.php:426
 msgid "Until then orders still complete, just more slowly — the plugin checks VezmoPay every five minutes. This notice clears itself as soon as one delivery is accepted."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:431
+#: includes/class-vezmopay-plugin.php:436
 msgid "Open VezmoPay settings"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:554
-#: includes/class-vezmopay-plugin.php:616
+#: includes/class-vezmopay-plugin.php:559
+#: includes/class-vezmopay-plugin.php:621
 msgid "VezmoPay is not accepting inline payments."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:562
+#: includes/class-vezmopay-plugin.php:567
 msgid "Too many payment attempts. Please wait a moment and reload the page."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:621
+#: includes/class-vezmopay-plugin.php:626
 msgid "Too many checkout updates. Please wait a moment and reload the page."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:650
+#: includes/class-vezmopay-plugin.php:655
 msgid "Please enter a valid billing email address."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:660
+#: includes/class-vezmopay-plugin.php:665
 msgid "Your billing details could not be saved to the payment. Please check them and try again."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:682
-#: includes/class-vezmopay-plugin.php:720
-#: includes/class-vezmopay-plugin.php:780
+#: includes/class-vezmopay-plugin.php:687
+#: includes/class-vezmopay-plugin.php:725
+#: includes/class-vezmopay-plugin.php:785
 msgid "Invalid order."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:844
+#: includes/class-vezmopay-plugin.php:849
 msgid "Connect your VezmoPay account first."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:928
+#: includes/class-vezmopay-plugin.php:933
 msgid "Invalid payment method."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:937
+#: includes/class-vezmopay-plugin.php:942
 msgid "Invalid setting."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:989
+#: includes/class-vezmopay-plugin.php:994
 msgid "Loading your VezmoPay account settings…"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:990
+#: includes/class-vezmopay-plugin.php:995
 msgid "We couldn't load your VezmoPay account settings. Make sure your API key has the account.read permission, or manage them in your VezmoPay console."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:991
+#: includes/class-vezmopay-plugin.php:996
 msgid "Payment methods"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:992
+#: includes/class-vezmopay-plugin.php:997
 msgid "Choose which methods your VezmoPay account offers. Cards are always on."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:997
+#: includes/class-vezmopay-plugin.php:1002
 msgid "These settings apply to your VezmoPay account — payment links, invoices and products. VezmoPay decides which methods the embedded payment form on this store offers, so a method shown here as unavailable can still appear at your checkout."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:998
+#: includes/class-vezmopay-plugin.php:1003
 msgid "Hosted checkout only"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:999
+#: includes/class-vezmopay-plugin.php:1004
 msgid "Your checkout is set to the embedded payment form, which does not show wallet buttons on the current VezmoPay build — turning this on changes nothing for this store today. It still applies to payment links, invoices and products."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1000
+#: includes/class-vezmopay-plugin.php:1005
 msgid "Apple Pay and Google Pay appear automatically for eligible customers on supported devices, wherever VezmoPay offers them. Disabling a method hides it everywhere immediately."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1001
+#: includes/class-vezmopay-plugin.php:1006
 msgid "Cards"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1002
+#: includes/class-vezmopay-plugin.php:1007
 msgid "Visa, Mastercard, Amex and more. Always on — the baseline payment method for every checkout."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1003
+#: includes/class-vezmopay-plugin.php:1008
 msgid "Bank transfer (ACH)"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1004
+#: includes/class-vezmopay-plugin.php:1009
 msgid "Let US customers pay directly from a bank account. Lower fees; USD only."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1005
+#: includes/class-vezmopay-plugin.php:1010
 msgid "Apple Pay"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1006
+#: includes/class-vezmopay-plugin.php:1011
 msgid "One-tap checkout for customers on Apple devices (rides the card rail)."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1007
+#: includes/class-vezmopay-plugin.php:1012
 msgid "Google Pay"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1008
+#: includes/class-vezmopay-plugin.php:1013
 msgid "One-tap checkout for customers on Google / Android (rides the card rail)."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1009
+#: includes/class-vezmopay-plugin.php:1014
 msgid "Always on"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1010
+#: includes/class-vezmopay-plugin.php:1015
 msgid "Managed by Vezmo"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1011
+#: includes/class-vezmopay-plugin.php:1016
 msgid "Not available yet"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1012
+#: includes/class-vezmopay-plugin.php:1017
 msgid "Complete account verification to enable this method."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1013
+#: includes/class-vezmopay-plugin.php:1018
 msgid "3D Secure (card authentication)"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1014
+#: includes/class-vezmopay-plugin.php:1019
 msgid "3D Secure is on"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1015
+#: includes/class-vezmopay-plugin.php:1020
 msgid "3D Secure is off"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1016
+#: includes/class-vezmopay-plugin.php:1021
 msgid "Every card payment is authenticated with 3D Secure, reducing fraud and shifting chargeback liability to the card issuer."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1017
+#: includes/class-vezmopay-plugin.php:1022
 msgid "3D Secure is only requested when the card issuer or regulations require it."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1018
+#: includes/class-vezmopay-plugin.php:1023
 msgid "3D Secure is required on your account. Contact support if you need to change this."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1019
+#: includes/class-vezmopay-plugin.php:1024
 msgid "Cards from regions with regulatory requirements (e.g. Europe/SCA) are always authenticated regardless of this setting — turning it off only stops requesting 3D Secure on other cards."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1020
+#: includes/class-vezmopay-plugin.php:1025
 msgid "The change could not be saved: "
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1035
+#: includes/class-vezmopay-plugin.php:1040
 msgid "Every 5 minutes (VezmoPay)"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1178
+#: includes/class-vezmopay-plugin.php:1188
 msgid "VezmoPay has reported no payment against this order’s payment link in 24 hours, and the plugin has stopped checking automatically. If the customer says they paid, check the payment in your VezmoPay dashboard. If the link showed them “unavailable”, this account is not activated for payment links — contact VezmoPay, and consider switching Integration mode away from Hosted checkout so customers get the embedded payment form instead."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1179
+#: includes/class-vezmopay-plugin.php:1189
 msgid "VezmoPay has reported no result for this order’s payment in 24 hours, and the plugin has stopped checking automatically. Check the payment in your VezmoPay dashboard before cancelling the order."
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1195
+#: includes/class-vezmopay-plugin.php:1205
 msgid "Check VezmoPay payment status"
 msgstr ""
 
 #. translators: %s: error message
-#: includes/class-vezmopay-plugin.php:1215
+#: includes/class-vezmopay-plugin.php:1225
 #, php-format
 msgid "VezmoPay status check failed: %s"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1222
+#: includes/class-vezmopay-plugin.php:1232
 msgid "VezmoPay status check: another check was already running for this order. Try again in a moment."
 msgstr ""
 
 #. translators: %s: payment status reported by VezmoPay
-#: includes/class-vezmopay-plugin.php:1228
+#: includes/class-vezmopay-plugin.php:1238
 #, php-format
 msgid "VezmoPay status check: %s"
 msgstr ""
 
-#: includes/class-vezmopay-plugin.php:1243
+#: includes/class-vezmopay-plugin.php:1253
 msgid "Settings"
 msgstr ""
 
