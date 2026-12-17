@@ -204,7 +204,7 @@ class Connect {
 			if ( isset( $_GET['vezmopay_origin'] ) && '1' === $_GET['vezmopay_origin'] ) {
 				echo esc_html__( 'Your store was added to your VezmoPay trusted origins, so the embedded payment form can render here.', 'vezmopay-woocommerce' ) . ' ';
 			}
-			echo esc_html__( 'Note: connecting deactivates any previous API key for your VezmoPay account.', 'vezmopay-woocommerce' ) . '</p></div>';
+			echo esc_html__( 'Note: connecting again switches off this store\'s previous key.', 'vezmopay-woocommerce' ) . '</p></div>';
 
 			if ( isset( $_GET['vezmopay_origin'] ) && '0' === $_GET['vezmopay_origin'] ) {
 				echo '<div class="notice notice-warning inline"><p><strong>';

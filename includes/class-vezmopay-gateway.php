@@ -2754,7 +2754,7 @@ class Gateway extends \WC_Payment_Gateway {
 	public function process_refund( $order_id, $amount = null, $reason = '' ) {
 		return new \WP_Error(
 			'vezmopay_refund_unsupported',
-			__( 'VezmoPay does not currently provide a refund API. Please issue the refund from your VezmoPay dashboard; the order will be marked refunded when the plugin next verifies the payment.', 'vezmopay-woocommerce' )
+			__( 'Refund this order from your VezmoPay dashboard, then use Order actions › Check VezmoPay payment status.', 'vezmopay-woocommerce' )
 		);
 	}
 

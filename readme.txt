@@ -4,7 +4,7 @@ Tags: payments, payment gateway, credit card, ach, woocommerce
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.3.14
+Stable tag: 0.3.15
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,6 +112,12 @@ This plugin connects your store to the VezmoPay payment platform, operated by Ve
 VezmoPay is operated by Vezmo Technology, Inc.: [https://vezmo.com](https://vezmo.com) — see the site for terms of service and privacy policy.
 
 == Changelog ==
+
+= 0.3.15 =
+
+* Fixed the five-minute check missing orders it had never checked. It settles an order whose webhook did not arrive, but it only picked orders it had already checked, so it settled none: a paid hosted-checkout order stayed "Pending payment". It now picks orders it has not checked yet too, oldest first.
+* After connecting, the note says "Note: connecting again switches off this store's previous key." Only this store's earlier key is switched off; your other VezmoPay keys keep working.
+* A refund from the order screen now says "Refund this order from your VezmoPay dashboard, then use Order actions › Check VezmoPay payment status."
 
 = 0.3.14 =
 

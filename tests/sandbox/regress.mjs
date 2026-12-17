@@ -1,4 +1,4 @@
-// regress.mjs <surface: box|receipt|payform> <mode: element|iframe> <outcome> [waitMs]
+// regress.mjs <surface: box|receipt|payform|webhook-race|cron-pickup> <mode: element|iframe> <outcome> [waitMs]
 import { chromium } from '/Users/majhar/AGL/vezmo/user/node_modules/playwright-core/index.mjs';
 import { execFileSync } from 'node:child_process';
 const wp = (c) => execFileSync('docker',['exec','wc-test-cli-1','wp','eval',c],{encoding:'utf8'})
@@ -46,6 +46,27 @@ if ( surface === 'webhook-race' ) {
   `], { encoding: 'utf8' }).split('\n').filter(l => !l.includes('sendmail')).join('\n').trim();
   console.log(out);
   process.exit(0);
+}
+
+// `cron-pickup`: a paid order the checkout never heard back about (a hosted order with its webhook lost) must be
+// settled by the five-minute reconciliation. 0.3.14 read the batch ORDERED BY its own "last checked" stamp, which
+// only that loop sets, so an order never checked was never picked and the cron settled nothing (G7-3, 16 Dec 2026,
+// WooCommerce 11 + HPOS). Fails on 0.3.14 ("pending"), passes with the two-read batch.
+if ( surface === 'cron-pickup' ) {
+  const out = wp(`
+    $o = wc_create_order(); $o->add_product( wc_get_product(10), 1 );
+    $o->set_payment_method("vezmopay"); $o->calculate_totals(); $o->set_status("pending");
+    $pid = "pay_mock_cron" . wp_rand( 1000, 9999 );
+    $o->update_meta_data("_vezmopay_payment_id", $pid);
+    $o->update_meta_data("_vezmopay_environment","test");
+    $o->save();
+    set_transient( "mockpay_" . $pid, array( "amount" => (float) $o->get_total(), "currency" => "USD" ), HOUR_IN_SECONDS );
+    set_transient( "mockpay_captured_" . $pid, 1, HOUR_IN_SECONDS );
+    do_action( "vezmopay_reconcile_pending" );
+    echo "order #" . $o->get_id() . " " . wc_get_order( $o->get_id() )->get_status() . " (want processing)";
+  `);
+  console.log(out);
+  process.exit(/processing/.test(out) ? 0 : 1);
 }
 
 execFileSync('docker',['exec','wc-test-cli-1','wp','option','update','mockpay_outcome',outcome]);
