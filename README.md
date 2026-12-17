@@ -95,7 +95,7 @@ Skip this if you used Connect. Otherwise, in the **VezmoPay dashboard → Develo
    secure-payment.create   paylink.create   paylink.read   payment.read   account.read   account.update
    ```
 
-   > ⚠️ Copy the key (`vzm_…`) **and** secret immediately — the secret is shown only once, and creating a new key deactivates your previous one.
+   > ⚠️ Copy the key (`vzm_…`) **and** secret immediately — the secret is shown only once.
 
 2. **Webhooks** — add an endpoint and paste its `whsec_…` secret (shown once) into the plugin's **Webhook secret** field. Without a secret the plugin refuses every delivery, and orders then settle through polling and the 5-minute reconciliation job instead:
 
@@ -186,7 +186,7 @@ sequenceDiagram
 | Webhooks with API re-verification | ✅ |
 | Cron + manual order reconciliation | ✅ |
 | Multi-currency (2-decimal currencies) | ✅ |
-| Refunds from WooCommerce | ⛔ platform has no refund API — refund from the VezmoPay dashboard; the order syncs on next verification |
+| Refunds from WooCommerce | Refund this order from your VezmoPay dashboard, then use Order actions › Check VezmoPay payment status. |
 | Saved cards / tokenization | ⛔ no vault API on the platform yet |
 | WooCommerce Subscriptions / Pre-Orders | ⛔ requires off-session charging the platform doesn't expose |
 | Authorize-then-capture | ⛔ platform captures immediately |
@@ -216,7 +216,7 @@ Refunds return your processing fee proportionally. Custom rates available for hi
 <details>
 <summary><strong>How do I refund an order?</strong></summary>
 
-From your VezmoPay dashboard — the platform doesn't expose a merchant refund API yet. Trying it from the WooCommerce order screen shows a clear explanation instead of failing silently, and the order is marked refunded the next time the plugin verifies that payment.
+Refund this order from your VezmoPay dashboard, then use Order actions › Check VezmoPay payment status.
 </details>
 
 <details>

@@ -44,7 +44,7 @@ VezmoPay uses transparent per-transaction pricing — no monthly fee, no setup f
 
 These reflect the VezmoPay platform as it exists today (verified against the platform API — see the plugin's `docs/VEZMOPAY-API-CONTRACT.md`), not missing plugin work:
 
-* **No refund API.** Refunds must be issued from the VezmoPay dashboard. Attempting a refund from the WooCommerce order screen shows an explanatory error; the order is marked refunded the next time the plugin verifies the payment.
+* **Refunds:** Refund this order from your VezmoPay dashboard, then use Order actions › Check VezmoPay payment status.
 * **No saved cards / tokenization.** Customers enter payment details on each purchase.
 * **No off-session charging**, so WooCommerce Subscriptions renewals are not supported.
 * **No authorize-then-capture.** Payments are captured immediately.
@@ -57,7 +57,7 @@ These reflect the VezmoPay platform as it exists today (verified against the pla
 1. Upload the plugin to `/wp-content/plugins/` (or install via Plugins → Add New) and activate it. WooCommerce 8.0+ must be active.
 2. In WordPress, go to **WooCommerce → Settings → Payments → VezmoPay**, set **Environment** to Test, and click **Connect with VezmoPay**. Sign in and approve: the plugin creates and saves your API key, adds your store as a trusted origin, and (on an `https://` store) registers the webhook and saves its secret. Nothing needs to be copied by hand.
 3. Prefer to set it up yourself? In the VezmoPay dashboard under **Developers**:
-   * **API keys:** create a key with the permissions `secure-payment.create`, `paylink.create`, `paylink.read`, `payment.read`, `account.read` and `account.update`, paste the key and secret into the plugin, save, and click **Test connection**. Creating a new key deactivates your previous key. To keep secrets out of the database, define `VEZMOPAY_TEST_API_KEY`, `VEZMOPAY_TEST_API_SECRET`, `VEZMOPAY_LIVE_API_KEY` and `VEZMOPAY_LIVE_API_SECRET` in `wp-config.php` instead.
+   * **API keys:** create a key with the permissions `secure-payment.create`, `paylink.create`, `paylink.read`, `payment.read`, `account.read` and `account.update`, paste the key and secret into the plugin, save, and click **Test connection**. To keep secrets out of the database, define `VEZMOPAY_TEST_API_KEY`, `VEZMOPAY_TEST_API_SECRET`, `VEZMOPAY_LIVE_API_KEY` and `VEZMOPAY_LIVE_API_SECRET` in `wp-config.php` instead.
    * **Webhooks:** register an endpoint pointing at `https://your-store.example/wp-json/vezmopay/v1/webhook`, subscribed to `payment.success` and `payment.failed`, and copy its `whsec_…` secret (shown only once) into the plugin's **Webhook secret** field. Without a secret the plugin refuses every delivery, and orders settle by polling and the five-minute reconciliation instead.
    * **Trusted origins** (inline element and iframe modes): add your store's origin, e.g. `https://your-store.example`. Until it is trusted, customers are sent to the VezmoPay secure page to pay instead of seeing the form on your checkout.
 4. Pick your integration mode, enable the gateway, and place a test order.
@@ -66,7 +66,7 @@ These reflect the VezmoPay platform as it exists today (verified against the pla
 
 = How do I refund an order? =
 
-VezmoPay does not currently expose a refund API to merchants, so refunds cannot be started from WooCommerce. Issue the refund from your VezmoPay dashboard; the WooCommerce order will be marked refunded the next time the plugin verifies that payment against the API. Partial refunds are likewise dashboard-only.
+Refund this order from your VezmoPay dashboard, then use Order actions › Check VezmoPay payment status.
 
 = How do I test before going live? =
 
